@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GM Interiors — website draft</title>
+<meta name="claude:search" content="A multi-page home interiors website draft in the style of large Indian interior brands: photo slider hero with a free-consultation form, trust badges, service cards, project carousel, how-it-works steps, FAQs and a sticky call and WhatsApp bar. Clean white and charcoal with champagne-gold accents and a house-shaped GM monogram. Notes on each page list the content the owner still needs to supply, with a client checklist page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, premium, trustworthy — the polish of a national interiors brand, the care of a local studio.
+   IDEA: a showroom visit: big finished rooms first, a designer's form at your elbow.
+   PICTURE: full-bleed crossfading slider of their own rooms with the enquiry card over it.
+   COLOUR+TYPE: white and soft linen, charcoal #1d1d1f, champagne gold #b88a4a; Plus Jakarta Sans throughout.
+   LAYOUT: Livspace-like landing — hero+form, trust row, offer cards, carousel, steps, why-us, reviews, FAQ, CTA. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--soft:light-dark(#f7f4ef,#1b1a18);--ink:light-dark(#1d1d1f,#f1eee9);--mute:light-dark(#62605c,#a8a49d);--line:light-dark(#e9e4dc,#2d2b28);--card:light-dark(#fff,#1e1d1b);--gold:#b88a4a;--gold2:light-dark(#8c6630,#d8b073);--char:#1d1d1f;--sh:0 10px 30px rgba(30,24,16,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:0}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,58px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(48px,6.5vw,92px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.soft{background:var(--soft)}
+.lede{color:var(--mute);max-width:60ch;font-size:17px}.hd{text-align:center;margin:0 auto 36px;max-width:720px}.hd .lede{margin:12px auto 0}
+.gl{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:10px;border:1.5px solid var(--ink);font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;background:none;color:var(--ink);white-space:nowrap}
+.btn.gold{background:linear-gradient(135deg,#d4ad6c,#a9783a);border:0;color:#fff}.btn.dark{background:var(--char);border-color:var(--char);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ico{width:24px;height:24px;flex:none}
+.need{display:none;margin:22px auto 0;padding:14px 16px;border:1.5px dashed var(--gold);border-radius:10px;background:light-dark(#fcf7ee,#272219);color:var(--ink);font-size:14px;line-height:1.5;max-width:760px;text-align:left}
+.need b{display:block;font-size:13px;color:var(--gold2);margin-bottom:4px}.need ul{margin:4px 0 0;padding-left:18px}
+body.guide .need{display:block}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="guide">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c28a"/><stop offset="1" stop-color="#a9783a"/></linearGradient></defs>
+<symbol id="mk" viewBox="0 0 100 100"><path d="M82 28A40 40 0 1 0 90 58H80" fill="none" stroke="url(#gg)" stroke-width="6" stroke-linecap="round"/><path d="M26 72V46L39 33L50 44L61 33L74 46V72" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="45.5" y="59" width="9" height="13" rx="1.5" fill="currentColor"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L20 11l-8.5 8.5a2.1 2.1 0 0 1-3-3L17 8l.6-.6a4 4 0 0 0-3.1-1.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5h3.5a4 4 0 0 1 0 8H7l7 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9.5c.3 2.3 2 4.2 5.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo svg{width:44px;height:44px}.logo b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1}.logo small{display:block;font-size:11.5px;color:var(--gold2);font-weight:600;margin-top:3px}
+.menu{display:flex;gap:2px;margin-left:auto}.menu a{text-decoration:none;font-size:15px;font-weight:600;padding:10px 12px;border-radius:8px;color:var(--mute)}
+.menu a:hover{color:var(--ink)}.menu a[aria-current=page]{color:var(--ink);background:var(--soft)}
+.call{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px}.call svg{color:var(--gold2)}
+.burger{display:none;margin-left:auto;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:none;color:inherit;font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+@media(max-width:1020px){.call{display:none}}
+@media(max-width:860px){.burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}.menu.open{display:flex}.top .btn{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="GM Interiors home"><svg><use href="#mk"/></svg><span><b>GM Interiors</b><small>Home interiors, made right</small></span></a>
+  <button class="burger" id="bg" aria-expanded="false" aria-controls="mn">Menu</button>
+  <nav class="menu" id="mn" aria-label="Pages"><a href="#home">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About us</a><a href="#contact">Contact</a><a href="#brief" style="color:var(--gold2)">Client brief</a></nav>
+  <a class="call" href="#contact"><svg class="ico"><use href="#i-phone"/></svg>+91 _____ _____</a>
+  <a class="btn gold" href="#contact" style="min-height:42px;padding:0 18px">Get free quote</a>
+</div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+<style>
+.hero{position:relative;min-height:min(86vh,720px);display:grid;align-items:center;overflow:hidden;background:#222}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 7s ease;transform:scale(1.06)}
+.slides img.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,10,.82) 0%,rgba(14,12,10,.55) 45%,rgba(14,12,10,.15) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,420px);gap:40px;align-items:center;color:#fff}
+.hero .lede{color:#e9e4dc;font-size:18px;margin:18px 0 24px}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px}.pts li{display:flex;gap:10px;align-items:center;font-weight:600}.pts svg{color:#e2c28a}
+.dots{display:flex;gap:8px;margin-top:28px}.dots button{width:34px;height:44px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}.dots button::before{content:"";width:34px;height:3px;background:rgba(255,255,255,.4);border-radius:2px}.dots button[aria-current=true]::before{background:#e2c28a}
+.lead{background:var(--card);color:var(--ink);border-radius:18px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.lead h3{font-size:22px}.lead>p{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.lead form{display:grid;gap:12px}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills label{position:relative}.pills input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.pills span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.pills input:checked+span{border-color:var(--gold);background:light-dark(#fbf3e6,#2b2418);color:var(--gold2)}.pills input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.tick{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}.tick input{width:18px;height:18px;min-height:0;accent-color:var(--gold)}
+.fmsg{display:none;font-size:14px;padding:10px 12px;border-radius:8px;background:light-dark(#eef6ee,#1c2a1c)}
+.hero .need{color:var(--ink);margin-left:0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:56px}.hero::after{background:linear-gradient(180deg,rgba(14,12,10,.55),rgba(14,12,10,.85))}}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-1px}
+.trust div{display:flex;gap:14px;align-items:center;padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.trust .ic{width:48px;height:48px;border-radius:12px;background:light-dark(#fbf3e6,#2b2418);color:var(--gold2);display:grid;place-items:center;flex:none}
+.trust strong{display:block;font-size:20px;font-weight:800}.trust span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.trust div{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}.trust strong{font-size:17px}}
+</style>
+<div class="hero band">
+  <div class="slides" id="sl"><img class="on" src="img/living-1.webp" alt="Living room with lit TV wall and cove ceiling"><img src="img/bar-display.webp" alt="Bar counter with marble-look wall"><img src="img/tv-wall.webp" alt="Back-lit TV panel"><img src="img/ceiling-jaali.webp" alt="Back-lit jaali ceiling"></div>
+  <div class="wrap">
+    <div>
+      <h1>Beautiful homes,<br><span style="color:#e2c28a">designed &amp; built</span> by GM Interiors</h1>
+      <p class="lede">End-to-end interiors for apartments and villas — modular kitchens, wardrobes, living rooms and false ceilings, delivered by our own team.</p>
+      <ul class="pts"><li><svg class="ico"><use href="#i-check"/></svg>Free site visit &amp; design consultation</li><li><svg class="ico"><use href="#i-check"/></svg>Transparent, itemised quotation</li><li><svg class="ico"><use href="#i-check"/></svg>In-house carpentry &amp; finishing</li></ul>
+      <div class="dots" id="dots" role="group" aria-label="Choose photo"></div>
+      <div class="need"><b>Please confirm</b>Are the three points above true for you (free site visit? own carpenters?). Also send a tagline you like.</div>
+    </div>
+    <div class="lead" id="lead">
+      <h3>Get a free design consultation</h3><p>Share your details and our designer will call you.</p>
+      <form class="lf" novalidate>
+        <input name="n" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        <input name="p" type="tel" inputmode="tel" placeholder="Mobile number" autocomplete="tel" aria-label="Mobile number">
+        <div class="pills" role="radiogroup" aria-label="Property type"><label><input type="radio" name="t" value="1 BHK"><span>1 BHK</span></label><label><input type="radio" name="t" value="2 BHK" checked><span>2 BHK</span></label><label><input type="radio" name="t" value="3 BHK"><span>3 BHK</span></label><label><input type="radio" name="t" value="4 BHK+"><span>4 BHK+</span></label><label><input type="radio" name="t" value="Villa"><span>Villa</span></label></div>
+        <input name="a" placeholder="Your area / locality" aria-label="Area or locality">
+        <label class="tick"><input type="checkbox" checked> Send me updates on WhatsApp</label>
+        <button class="btn gold" type="submit">Book free consultation</button>
+        <div class="fmsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="band" style="padding-top:28px;padding-bottom:20px"><div class="wrap">
+  <div class="trust">
+    <div><span class="ic"><svg class="ico"><use href="#i-home"/></svg></span><span><strong>__+ homes</strong><span>Delivered so far</span></span></div>
+    <div><span class="ic"><svg class="ico"><use href="#i-shield"/></svg></span><span><strong>__ year</strong><span>Warranty on carpentry</span></span></div>
+    <div><span class="ic"><svg class="ico"><use href="#i-clock"/></svg></span><span><strong>__ days</strong><span>Typical 2 BHK delivery</span></span></div>
+    <div><span class="ic"><svg class="ico"><use href="#i-cube"/></svg></span><span><strong>3D design</strong><span>See it before we build</span></span></div>
+  </div>
+  <div class="need"><b>Please fill these numbers</b>Homes completed, warranty years, typical delivery time for a 2 BHK — and whether you provide 3D designs.</div>
+</div></div>
+
+<style>
+.offer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.offer a{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:4/5;background:#333}
+.offer img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.offer a:hover img{transform:scale(1.05)}
+.offer span{position:absolute;inset:auto 0 0 0;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:700;font-size:17px}
+.offer small{display:block;font-weight:500;font-size:13px;opacity:.85}
+@media(max-width:900px){.offer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="band"><div class="wrap">
+  <div class="hd"><h2>What we <span class="gl">design &amp; build</span></h2><p class="lede">One team for every room — from a single wardrobe to a complete home.</p></div>
+  <div class="offer" id="offer"></div>
+</div></div>
+
+<style>
+.car-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.car figure{flex:0 0 min(78%,380px);margin:0;scroll-snap-align:start;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.car img{width:100%;aspect-ratio:4/3;object-fit:cover}.car figcaption{padding:14px 16px}.car figcaption b{display:block}.car figcaption span{font-size:13px;color:var(--mute)}
+</style>
+<div class="band soft"><div class="wrap">
+  <div class="car-h"><div><h2>Homes we've <span class="gl">transformed</span></h2><p class="lede" style="margin:10px 0 0">A look at recent projects by our team.</p></div><div class="arrows"><button type="button" id="cp" aria-label="Previous projects">‹</button><button type="button" id="cn" aria-label="Next projects">›</button></div></div>
+  <div class="car" id="car"></div>
+  <div class="need"><b>Please send us</b>For each project: area or society name (or "Private residence"), flat size, and rooms done. These go under each photo.</div>
+  <p style="text-align:center;margin:28px 0 0"><a class="btn dark" href="#projects">View all projects</a></p>
+</div></div>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;top:26px;left:10%;right:10%;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px);opacity:.6}
+.steps div{position:relative;text-align:center;padding:0 6px}
+.steps i{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:var(--char);color:#e2c28a;font:800 18px "Plus Jakarta Sans";font-style:normal;border:4px solid var(--bg)}
+.steps p{font-size:14px;color:var(--mute);margin:6px 0 0}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:20px}.steps::before{display:none}.steps div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 16px;text-align:left}.steps i{margin:0;grid-row:span 2}}
+</style>
+<div class="band"><div class="wrap">
+  <div class="hd"><h2>How it <span class="gl">works</span></h2><p class="lede">A simple, clear process from first call to moving in.</p></div>
+  <div class="steps">
+    <div><i>1</i><h3>Meet our designer</h3><p>Free site visit, measurements and your wish list.</p></div>
+    <div><i>2</i><h3>Design &amp; quote</h3><p>Layouts, 3D views and an itemised quotation.</p></div>
+    <div><i>3</i><h3>Book &amp; finalise</h3><p>Confirm materials, colours and timeline.</p></div>
+    <div><i>4</i><h3>Production &amp; install</h3><p>Our team builds and installs on site.</p></div>
+    <div><i>5</i><h3>Move in</h3><p>Final check, handover and after-service.</p></div>
+  </div>
+  <div class="need"><b>Please correct</b>Is this your real process? Tell us your booking amount / payment stages and how long each step usually takes.</div>
+</div></div>
+
+<style>
+.why{background:var(--char);color:#f1eee9;--mute:#b5b0a8;--line:#34322f}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.wgrid>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.feats>div{display:flex;gap:14px}.feats .ic{width:44px;height:44px;border-radius:12px;background:#2b2824;color:#e2c28a;display:grid;place-items:center;flex:none}
+.feats p{color:var(--mute);font-size:14px;margin:4px 0 0}
+.why .need{color:var(--ink);margin-left:0}
+@media(max-width:860px){.wgrid,.feats{grid-template-columns:minmax(0,1fr)}.wgrid>img{aspect-ratio:4/3}}
+</style>
+<div class="band why"><div class="wrap wgrid">
+  <img src="img/wardrobe-marble.webp" alt="Sliding wardrobe in marble-look laminate" loading="lazy">
+  <div><h2>Why homeowners choose <span style="color:#e2c28a">GM Interiors</span></h2>
+    <div class="feats">
+      <div><span class="ic"><svg class="ico"><use href="#i-tool"/></svg></span><div><h3>In-house team</h3><p>Our own carpenters and installers — no hand-offs.</p></div></div>
+      <div><span class="ic"><svg class="ico"><use href="#i-rupee"/></svg></span><div><h3>Clear pricing</h3><p>Itemised quotes with brands named, no surprises later.</p></div></div>
+      <div><span class="ic"><svg class="ico"><use href="#i-shield"/></svg></span><div><h3>Quality materials</h3><p>Branded plywood, laminates and soft-close hardware.</p></div></div>
+      <div><span class="ic"><svg class="ico"><use href="#i-clock"/></svg></span><div><h3>On-time handover</h3><p>A written timeline agreed before work starts.</p></div></div>
+      <div><span class="ic"><svg class="ico"><use href="#i-cube"/></svg></span><div><h3>3D before you build</h3><p>See your rooms before a single panel is cut.</p></div></div>
+      <div><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span><div><h3>After-sales support</h3><p>One call or WhatsApp away after you move in.</p></div></div>
+    </div>
+    <div class="need"><b>Please confirm</b>Keep only the points that are true for you, and send the brands you use (plywood, laminate, hardware).</div>
+  </div>
+</div></div>
+
+<style>
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rv{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.rv .stars{display:flex;gap:2px;color:light-dark(#d8cdbb,#4a443b)}.rv .stars svg{width:18px;height:18px}
+.rv p{color:var(--mute);flex:1;margin:0}.rv .who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute)}.rv .av{width:40px;height:40px;border-radius:50%;background:var(--soft)}
+@media(max-width:860px){.revs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><div class="wrap">
+  <div class="hd"><h2>What our <span class="gl">clients say</span></h2></div>
+  <div class="revs">
+    <div class="rv"><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><p>Your customer's review will appear here.</p><div class="who"><span class="av"></span>Customer name · Area</div></div>
+    <div class="rv"><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><p>Your customer's review will appear here.</p><div class="who"><span class="av"></span>Customer name · Area</div></div>
+    <div class="rv"><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><p>Your customer's review will appear here.</p><div class="who"><span class="av"></span>Customer name · Area</div></div>
+  </div>
+  <div class="need"><b>Please send us</b>3–6 real reviews (WhatsApp or Google review screenshots are fine) with permission to show first names, and your Google Business link.</div>
+</div></div>
+
+<style>
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 4px;font-weight:700;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:24px;color:var(--gold2);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mute);padding:0 4px 18px;margin:0}
+</style>
+<div class="band soft"><div class="wrap">
+  <div class="hd"><h2>Frequently asked <span class="gl">questions</span></h2></div>
+  <div class="faq" id="faq"></div>
+  <div class="need"><b>Please answer</b>Fill the blanks in these answers with your real terms — we won't publish anything you haven't confirmed.</div>
+</div></div>
+
+<style>
+.ctab{border-radius:22px;background:linear-gradient(120deg,#1d1d1f 0%,#2e2923 100%);color:#fff;padding:clamp(32px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.ctab svg.bgm{position:absolute;right:-40px;bottom:-60px;width:260px;height:260px;color:#2c2a27;opacity:.9}
+.ctab p{color:#cfc9c0;margin:10px 0 0}.ctab .acts{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.ctab .btn:not(.gold){border-color:#fff;color:#fff}
+@media(max-width:760px){.ctab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><div class="wrap"><div class="ctab"><svg class="bgm" aria-hidden="true"><use href="#mk"/></svg>
+  <div style="position:relative"><h2>Ready to design your dream home?</h2><p>Book a free consultation — our designer will visit, measure and share ideas.</p></div>
+  <div class="acts"><a class="btn gold" href="#lead">Book free consultation</a><a class="btn" href="#contact">WhatsApp us</a></div>
+</div></div></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="page" id="p-services">
+<style>
+.ph-hd{background:var(--soft);text-align:center}.ph-hd .lede{margin:14px auto 0}
+.crumb{font-size:13px;color:var(--mute);margin-bottom:12px}.crumb a{text-decoration:none;color:var(--gold2);font-weight:600}
+.svl{display:grid;gap:clamp(36px,5vw,64px)}
+.sv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.sv:nth-child(even) img{order:2}.sv img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.sv ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sv li{display:flex;gap:8px;align-items:center;font-size:15px}.sv li svg{color:var(--gold2);width:20px;height:20px}
+.sv .price{font-size:14px;color:var(--mute);margin-bottom:14px}
+@media(max-width:800px){.sv{grid-template-columns:minmax(0,1fr)}.sv:nth-child(even) img{order:0}.sv ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band ph-hd"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Services</div><h1>Our services</h1><p class="lede">Complete home interiors or individual rooms — designed for you, built by our own team.</p></div></div>
+<div class="band"><div class="wrap"><div class="svl" id="svl"></div>
+<div class="need"><b>Please confirm</b>Tick the services you offer, remove others, add any missing (office / shop interiors, painting, electrical, civil work). Starting prices like "from ₹__ per sq ft" are optional but help customers.</div></div></div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="page" id="p-projects">
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 28px}
+.filters button{min-height:44px;padding:0 18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--char);color:#fff;border-color:var(--char)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.gal button{padding:0;border:0;background:var(--card);border-radius:14px;overflow:hidden;cursor:zoom-in;text-align:left;color:var(--ink);border:1px solid var(--line)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}.gal button:hover img{transform:scale(1.04)}
+.gal span{display:block;padding:12px 14px;font-weight:600;font-size:14px}.gal small{display:block;color:var(--mute);font-weight:500;font-size:12.5px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,9,8,.95);display:none;place-items:center;padding:56px 16px}
+.lb.on{display:grid}.lb img{max-height:80vh;max-width:min(1200px,100%);object-fit:contain;margin:0 auto;border-radius:6px}.lb p{color:#eee;text-align:center;margin:12px 0 0;font-size:14px}
+.lb button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+</style>
+<div class="band ph-hd"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Projects</div><h1>Our projects</h1><p class="lede">Real homes completed by GM Interiors. Tap any photo to view it full screen.</p></div></div>
+<div class="band"><div class="wrap">
+  <div class="filters" id="flt" role="group" aria-label="Filter by room"></div>
+  <div class="gal" id="gal"></div>
+  <div class="need"><b>Please send us</b><ul><li>15–30 of your best photos — daylight, lights on, phone held straight, no watermark</li><li>Per project: area/society (or "Private residence"), flat size, rooms done</li><li>Before / after pairs and short walkthrough videos if you have them</li></ul></div>
+</div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="p-about">
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ab .pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ab .pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}.ab .pics img:last-child{margin-top:40px}
+.owner{display:flex;gap:16px;align-items:center;margin-top:24px;padding:16px;border-radius:14px;background:var(--soft)}
+.owner .av{width:72px;height:72px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:12px;color:var(--mute);flex:none;text-align:center}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.nums div{text-align:center;padding:24px 12px;border-radius:14px;border:1px solid var(--line)}.nums strong{display:block;font-size:34px;font-weight:800;color:var(--gold2)}.nums span{font-size:14px;color:var(--mute)}
+@media(max-width:800px){.ab{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="band ph-hd"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / About us</div><h1>About GM Interiors</h1></div></div>
+<div class="band"><div class="wrap">
+  <div class="ab">
+    <div class="pics"><img src="img/tv-unit.webp" alt="Glass display and TV unit" loading="lazy"><img src="img/foyer-lights.webp" alt="Foyer with jaali ceiling" loading="lazy"></div>
+    <div><h2>Interiors made with <span class="gl">care and craft</span></h2>
+      <p class="lede" style="margin-top:16px">GM Interiors is a design-and-build studio. We plan your layout, help you pick materials, make the furniture and finish the site — so you deal with one team from the first measurement to the day you move in.</p>
+      <p class="lede">We pay attention to what you use every day: drawers that close softly, storage that actually fits, and lighting that makes your home feel warm at night.</p>
+      <div class="owner"><span class="av">Owner photo</span><div><h3>Owner's name</h3><span style="color:var(--mute);font-size:14px">Founder &amp; lead designer</span></div></div>
+      <div class="need"><b>Please send us</b><ul><li>Your story in 5–6 lines: how and when you started, what makes you different</li><li>Owner name, title and a clear photo; team or workshop photos if possible</li></ul></div>
+    </div>
+  </div>
+  <div class="nums"><div><strong>__</strong><span>Years experience</span></div><div><strong>__+</strong><span>Homes delivered</span></div><div><strong>__</strong><span>Team members</span></div><div><strong>__</strong><span>Areas served</span></div></div>
+</div></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="p-contact">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.cards{display:grid;gap:12px}.cards div{display:flex;gap:14px;align-items:center;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.cards .ic{width:46px;height:46px;border-radius:12px;background:light-dark(#fbf3e6,#2b2418);color:var(--gold2);display:grid;place-items:center;flex:none}
+.cards small{display:block;color:var(--mute);font-size:13px}.cards b{font-weight:700}
+.big{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:var(--sh)}
+.big form{display:grid;gap:14px;margin-top:16px}.big label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.map{margin-top:12px;aspect-ratio:16/8;border-radius:14px;background:repeating-linear-gradient(45deg,var(--soft) 0 12px,var(--bg) 12px 24px);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px}
+@media(max-width:820px){.ct,.r2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band ph-hd"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Contact</div><h1>Let's talk about your home</h1><p class="lede">Call, WhatsApp or send your details — we usually reply the same day.</p></div></div>
+<div class="band"><div class="wrap ct">
+  <div><div class="cards">
+    <div><span class="ic"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Call us</small><b>+91 _____ _____</b></span></div>
+    <div><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span><span><small>WhatsApp</small><b>+91 _____ _____</b></span></div>
+    <div><span class="ic"><svg class="ico"><use href="#i-home"/></svg></span><span><small>Visit our studio</small><b>Full address to be added</b></span></div>
+    <div><span class="ic"><svg class="ico"><use href="#i-clock"/></svg></span><span><small>Working hours</small><b>e.g. Mon–Sat, 10am–7pm</b></span></div>
+  </div><div class="map">Google Map will appear here</div>
+  <div class="need"><b>Please send us</b>Phone, WhatsApp number, email, full address with Google Maps pin, working hours, Instagram/Facebook/YouTube links, GST number (optional).</div></div>
+  <div class="big"><h3 style="font-size:22px">Request a call back</h3>
+    <form class="lf" novalidate>
+      <div class="r2"><label>Name<input name="n" autocomplete="name"></label><label>Mobile<input name="p" type="tel" inputmode="tel" autocomplete="tel"></label></div>
+      <div class="r2"><label>Property type<select name="t"><option>1 BHK</option><option selected>2 BHK</option><option>3 BHK</option><option>4 BHK+</option><option>Villa / bungalow</option><option>Office / shop</option></select></label>
+      <label>Budget<select name="b"><option>Under ₹5 lakh</option><option>₹5–10 lakh</option><option>₹10–20 lakh</option><option>Above ₹20 lakh</option></select></label></div>
+      <label>What do you need?<textarea name="m" rows="4" placeholder="e.g. full home, or kitchen and two wardrobes"></textarea></label>
+      <button class="btn gold" type="submit" style="justify-self:start">Send request</button>
+      <div class="fmsg" role="status"></div>
+    </form></div>
+</div></div>
+</section>
+
+<!-- ================= BRIEF ================= -->
+<section class="page" id="p-brief">
+<style>
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--char);color:#e2c28a;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.lg figure{margin:0;min-height:190px;display:grid;place-items:center;gap:8px;padding:20px;border-radius:16px;border:1px solid var(--line)}
+.lg svg{width:96px;height:96px}.lg figcaption{font-size:13px;text-align:center}
+@media(max-width:800px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lock{display:flex;align-items:center;gap:16px;padding:24px;border-radius:16px;background:var(--soft);flex-wrap:wrap}.lock svg{width:72px;height:72px}
+.lock b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1}.lock small{color:var(--gold2);font-weight:600}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:18px}
+.pages a{display:block;padding:16px;border-radius:14px;border:1px solid var(--line);text-decoration:none}.pages small{display:block;color:var(--mute);font-size:13px}
+.cl{list-style:none;padding:0;margin:18px 0}.cl label{display:flex;gap:12px;align-items:flex-start;font-weight:600;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.cl input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--gold)}.cl em{font-style:normal;color:var(--mute);font-weight:400;font-size:14px;display:block}
+</style>
+<div class="band"><div class="wrap" style="max-width:1000px">
+  <span class="tag">For review only — not part of the final website</span>
+  <h1>Your website: what we need from you</h1>
+  <p class="lede" style="margin-top:14px">This draft uses your own project photos. Gold dashed boxes on every page show what to send. Tick items as you share them and copy the list to WhatsApp.</p>
+  <h2 style="margin-top:44px">Your new logo</h2>
+  <p class="lede" style="margin-top:10px">A gold "G" ring wrapped around an "M" drawn as two rooftops with a front door — a home, held by GM. Works on signboards, visiting cards, site boards, uniforms and as a WhatsApp / Instagram profile picture.</p>
+  <div class="lg">
+    <figure style="background:#fff;color:#1d1d1f"><svg><use href="#mk"/></svg><figcaption style="color:#62605c">On white</figcaption></figure>
+    <figure style="background:#1d1d1f;color:#fff"><svg><use href="#mk"/></svg><figcaption style="color:#b5b0a8">On charcoal</figcaption></figure>
+    <figure style="background:#f7f4ef;color:#1d1d1f"><svg><use href="#mk"/></svg><figcaption style="color:#62605c">On linen</figcaption></figure>
+    <figure style="background:linear-gradient(135deg,#d4ad6c,#a9783a);color:#1d1d1f;border:0"><svg style="width:64px;height:64px"><use href="#mk"/></svg><figcaption>Profile picture</figcaption></figure>
+  </div>
+  <div class="lock"><svg><use href="#mk"/></svg><span><b>GM Interiors</b><small>Home interiors, made right</small></span></div>
+  <h2 style="margin-top:44px">The pages</h2>
+  <div class="pages"><a href="#home"><b>Home</b><small>Slider, enquiry form, services, steps, FAQ</small></a><a href="#services"><b>Services</b><small>Each service in detail</small></a><a href="#projects"><b>Projects</b><small>Full gallery by room</small></a><a href="#about"><b>About us</b><small>Your story and team</small></a><a href="#contact"><b>Contact</b><small>Phone, WhatsApp, map, form</small></a></div>
+  <h2 style="margin-top:44px">Content checklist</h2>
+  <ul class="cl" id="cl"></ul>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn gold" id="cpy" type="button">Copy checklist for WhatsApp</button><span id="cpm" role="status" style="font-size:14px;color:var(--mute)"></span></div>
+</div></div>
+</section>
+</main>
+
+<style>
+.foot{background:#141414;color:#bdb8b0;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px}
+.foot a{text-decoration:none;display:block;padding:4px 0}.foot a:hover{color:#e2c28a}.foot h4{color:#fff;margin:0 0 8px;font-size:15px}
+.foot .logo{color:#fff}.foot .base{border-top:1px solid #2a2a2a;margin-top:32px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:.7}
+@media(max-width:800px){.foot .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot .wrap>div:first-child{grid-column:1/-1}}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--char);border-top:1px solid #333}
+.sticky a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;color:#fff;text-decoration:none;font-weight:700;font-size:14px}.sticky a:last-child{background:linear-gradient(135deg,#d4ad6c,#a9783a)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:45;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:760px){.sticky{display:grid}body{padding-bottom:56px}.fab{bottom:72px}}
+</style>
+<footer class="band foot"><div class="wrap">
+  <div><a class="logo" href="#home"><svg><use href="#mk"/></svg><span><b>GM Interiors</b><small>Home interiors, made right</small></span></a><p style="margin-top:14px;max-width:36ch">Design-and-build interiors for apartments and villas. One team from the first sketch to handover.</p></div>
+  <div><h4>Company</h4><a href="#about">About us</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <div><h4>Services</h4><a href="#services">Modular kitchens</a><a href="#services">Wardrobes</a><a href="#services">Living rooms</a><a href="#services">False ceilings</a></div>
+  <div><h4>Reach us</h4><span style="display:block">Phone: to be added</span><span style="display:block">Email: to be added</span><span style="display:block">Instagram: to be added</span></div>
+</div><div class="wrap base"><span>© 2026 GM Interiors. All rights reserved.</span><span>GST: to be added</span></div></footer>
+
+<nav class="sticky" aria-label="Quick contact"><a href="#contact"><svg class="ico"><use href="#i-phone"/></svg>Call</a><a href="#contact"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a><a href="#home" id="qb">Free quote</a></nav>
+<button class="btn dark fab" id="tg" type="button" aria-pressed="true">Hide notes</button>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* slider */
+const sl=[...$('sl').children],dots=$('dots');let si=0,timer;
+dots.innerHTML=sl.map((_,i)=>`<button type="button" aria-label="Photo ${i+1}" aria-current="${i===0}"></button>`).join('');
+const go=i=>{si=(i+sl.length)%sl.length;sl.forEach((im,j)=>im.classList.toggle('on',j===si));[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===si))};
+const auto=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(si+1),5000)};
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go([...dots.children].indexOf(b));auto()}});auto();
+
+/* offers */
+const O=[['kitchen-1','Modular kitchens','L, U and parallel layouts'],['wardrobe-tall','Wardrobes','Sliding & hinged'],['living-1','Living rooms','TV units & feature walls'],['ceiling-jaali','False ceilings','Gypsum & CNC jaali'],['bedroom-1','Bedrooms','Beds, side tables, dressers'],['bar-display','Crockery & bar units','Glass and display storage'],['entrance','Foyers & doors','Main doors, shoe racks'],['sofa','Full home interiors','Every room, one team']];
+$('offer').innerHTML=O.map(o=>`<a href="#services"><img src="img/${o[0]}.webp" alt="" loading="lazy"><span>${o[1]}<small>${o[2]}</small></span></a>`).join('');
+
+/* carousel */
+const R=[['tv-unit','2 BHK · Living room','Project name, area'],['wardrobe-marble','3 BHK · Master bedroom','Project name, area'],['pooja-ceiling','2 BHK · Pooja &amp; ceiling','Project name, area'],['kitchen-2','2 BHK · Kitchen','Project name, area'],['bedroom-2','3 BHK · Bedroom','Project name, area'],['tv-purple','2 BHK · Living room','Project name, area'],['foyer-lights','3 BHK · Foyer','Project name, area']];
+const car=$('car');car.innerHTML=R.map(r=>`<figure><img src="img/${r[0]}.webp" alt="" loading="lazy"><figcaption><b>${r[1]}</b><span>${r[2]}</span></figcaption></figure>`).join('');
+const step=d=>car.scrollBy({left:d*(car.firstElementChild.offsetWidth+16),behavior:'smooth'});
+$('cp').onclick=()=>step(-1);$('cn').onclick=()=>step(1);
+car.tabIndex=0;car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+/* faq */
+const F=[['How much do home interiors cost?','It depends on the size of your home, the rooms you want done and the materials you choose. A 2 BHK typically starts from ₹__ lakh. We share an itemised quote after the free site visit.'],['How long does a project take?','A typical 2 BHK takes about __ to __ weeks from final design sign-off to handover.'],['Do you provide a warranty?','Yes — __ years on carpentry and as per brand warranty on hardware and fittings.'],['Is the site visit and design really free?','The site visit and first design discussion are free. 3D designs are __.'],['Which materials and brands do you use?','We use __ plywood, __ laminates and __ hardware. You can choose upgrades at the design stage.'],['Do you offer EMI or stage-wise payment?','Payments are taken in stages: __% booking, __% at production, __% on handover.']];
+$('faq').innerHTML=F.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* services page */
+const S=[['kitchen-1','Modular kitchens','Kitchens planned around how you cook, with smart storage and finishes that are easy to clean.',['L, U, parallel & island layouts','Granite / quartz countertops','Tall units & lofts','Soft-close drawers & baskets']],
+ ['wardrobe-marble','Wardrobes','Full-height storage that fits your room exactly, in finishes from wood grains to marble looks.',['Sliding & hinged doors','Lofts & internal drawers','Mirror & profile handles','Laminate, acrylic, PU finishes']],
+ ['living-1','Living rooms','TV units, feature walls and display storage, lit to look warm and welcoming.',['TV & feature walls','Crockery & bar units','Shoe racks & consoles','Profile & cove lighting']],
+ ['ceiling-jaali','False ceilings & jaali','Gypsum ceilings with layered lighting, and CNC-cut jaali panels for pooja rooms and foyers.',['Gypsum & POP ceilings','Back-lit jaali panels','Cove & spot lighting','Pooja units']],
+ ['bedroom-2','Bedrooms','Restful bedrooms with beds, storage and dressers designed together.',['Storage beds & headboards','Side tables & dressers','Study units','Wall panelling']]];
+$('svl').innerHTML=S.map(s=>`<div class="sv"><img src="img/${s[0]}.webp" alt="${s[1]}" loading="lazy"><div><h2>${s[1]}</h2><p class="lede" style="margin-top:12px">${s[2]}</p><ul>${s[3].map(x=>`<li><svg class="ico"><use href="#i-check"/></svg>${x}</li>`).join('')}</ul><p class="price">Starting from ₹ __ (to be confirmed)</p><a class="btn gold" href="#contact">Get a quote</a></div></div>`).join('');
+
+/* gallery */
+const G=[['living-1','Living rooms','Living room with lit TV wall'],['tv-unit','Living rooms','Glass display and floating TV unit'],['sofa','Living rooms','L-shaped sofa and centre table'],['bar-display','Living rooms','Bar counter, marble-look wall'],['tv-wall','Living rooms','Back-lit TV panel'],['living-wall','Living rooms','Feature wallpaper and shelves'],['tv-purple','Living rooms','TV unit with profile lighting'],['ceiling-jaali','Ceilings','CNC jaali false ceiling'],['pooja-ceiling','Ceilings','Jaali ceiling over pooja corner'],['foyer-lights','Ceilings','Foyer ceiling and window seat'],['wardrobe-marble','Bedrooms','Marble-look sliding wardrobe'],['wardrobe-tall','Bedrooms','Full-height wardrobe'],['bedroom-1','Bedrooms','Bed with cushioned headboard'],['bedroom-2','Bedrooms','Walnut wardrobe and bed'],['entrance','Doors','Entrance with lit niches'],['door-jaali','Doors','Door with jaali glass strip'],['kitchen-1','Kitchens','L-shaped modular kitchen'],['kitchen-2','Kitchens','Granite top, white wall units']];
+const cats=['All',...new Set(G.map(g=>g[1]))],flt=$('flt'),gal=$('gal');let cur='All',shown=[];
+const render=()=>{shown=G.filter(g=>cur==='All'||g[1]===cur);
+ flt.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}">${c}</button>`).join('');
+ gal.innerHTML=shown.map((g,i)=>`<button type="button" data-i="${i}" aria-label="Open photo: ${g[2]}"><img src="img/${g[0]}.webp" alt="${g[2]}" loading="lazy"><span>${g[2]}<small>${g[1]}</small></span></button>`).join('')};
+render();flt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.textContent;render()}});
+const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo viewer');
+lb.innerHTML='<button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><figure style="margin:0"><img alt=""><p></p></figure><button class="nx" aria-label="Next">›</button>';
+document.body.append(lb);const li=lb.querySelector('img'),lp=lb.querySelector('p');let k=0;
+const show=i=>{k=(i+shown.length)%shown.length;li.src='img/'+shown[k][0]+'.webp';li.alt=shown[k][2];lp.textContent=shown[k][2]};
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);lb.classList.add('on');lb.querySelector('.x').focus()}});
+const close=()=>lb.classList.remove('on');lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(k-1);lb.querySelector('.nx').onclick=()=>show(k+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+
+/* forms */
+document.querySelectorAll('.lf').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const m=f.querySelector('.fmsg');m.style.display='block';
+ m.textContent=(!f.n.value.trim()||f.p.value.replace(/\D/g,'').length<10)?'Please enter your name and a 10-digit mobile number.':'Draft preview: on the live site this request will reach GM Interiors on WhatsApp / email. Nothing was sent.'}));
+
+/* routing (#lead is an in-page target on home) */
+const P=['home','services','projects','about','contact','brief'],mn=$('mn'),bg=$('bg');
+const route=()=>{const raw=location.hash.slice(1);let h=P.includes(raw)?raw:'home';
+ P.forEach(p=>$('p-'+p).classList.toggle('on',p===h));
+ mn.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ mn.classList.remove('open');bg.setAttribute('aria-expanded','false');
+ if(raw==='lead')$('lead').scrollIntoView({block:'center'});else scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+bg.onclick=()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+$('qb').onclick=e=>{e.preventDefault();location.hash='lead'};
+
+/* brief checklist */
+const C=[['Business name & tagline','Confirm "GM Interiors" spelling and a short line you like'],['Logo approval','Happy with the new logo, or changes you want'],['Key numbers','Homes delivered, years, warranty, delivery time'],['Your story','5–6 lines, owner name, title and photo'],['Team / workshop photos','Optional but builds a lot of trust'],['Services & prices','Confirm services; starting prices optional'],['Work process & payments','Real steps, timeline, payment stages'],['FAQ answers','Fill the blanks: cost, time, warranty, brands, payments'],['Project photos','15–30 best daylight photos, before/after, videos'],['Project details','Area, flat size and rooms for each'],['Customer reviews','3–6 genuine reviews and Google Business link'],['Contact details','Phone, WhatsApp, email, address + map pin, hours'],['Social & legal','Instagram/Facebook/YouTube links, GST (optional)'],['Domain name','Do you own one? If not, we can register it']];
+const KEY='gm-brief-v3';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
+const cl=$('cl');cl.innerHTML=C.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span>${c[0]}<em>${c[1]}</em></span></label></li>`).join('');
+cl.addEventListener('change',e=>{st[e.target.dataset.i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}});
+$('cpy').addEventListener('click',async()=>{const m=$('cpm');const t='*GM Interiors website — details needed*\n'+C.map((c,i)=>`${st[i]?'✅':'⬜'} ${c[0]} — ${c[1]}`).join('\n');
+ try{await navigator.clipboard.writeText(t);m.textContent='Copied — paste it in WhatsApp.'}catch(_){m.textContent='Copy was blocked here; select the list and copy it manually.'}});
+
+const tg=$('tg');tg.onclick=()=>{const on=document.body.classList.toggle('guide');tg.textContent=on?'Hide notes':'Show what we need';tg.setAttribute('aria-pressed',on)};
+}
+</script>
+</body>
+</html>
